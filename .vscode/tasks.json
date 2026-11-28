@@ -1,0 +1,19 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Next",
+      "type": "shell",
+      "command": "pnpm install; pnpm run dev"
+    },
+    {
+      "label": "dev",
+      "dependsOn": ["Next"]
+    },
+    {
+      "label": "PR",
+      "type": "shell",
+      "command": "pnpm exec prettier --write app/; pnpm exec prettier --write lib/; pnpm exec prettier --write components/; pnpm exec eslint --fix app/; pnpm run build"
+    }
+  ]
+}
