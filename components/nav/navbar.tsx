@@ -88,7 +88,12 @@ export function Navbar({
             setActive("All Recipes");
           }}
         >
-          <Image src="/images/not_a_cult.jpg" alt={""} height={"50"} width={"50"}/>
+          <Image
+            src="/images/not_a_cult.jpg"
+            alt={""}
+            height={"50"}
+            width={"50"}
+          />
           <h1 className="text-white text-2xl cursor-pointer">Not a Cult</h1>
         </Link>
       </div>

@@ -70,9 +70,7 @@ export default async function RootLayout({
         <ThemeProvider
           attribute="class"
           defaultTheme="theme-mint"
-          themes={[
-            "theme-mint",
-          ]}
+          themes={["theme-mint"]}
           enableSystem={false}
           storageKey="theme"
         >
@@ -93,19 +91,6 @@ export default async function RootLayout({
     </html>
   );
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 // import type { Metadata } from "next";
 // import { Geist, Geist_Mono } from "next/font/google";

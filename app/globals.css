@@ -172,15 +172,15 @@
 
 .theme-mint {
   --primary: #252022;
-  --secondary: #98FF98;
-  --accent: #9898FF;
-  --background: #3F373A;
+  --secondary: #98ff98;
+  --accent: #9898ff;
+  --background: #3f373a;
 }
 
 @property --border-angle {
-    inherits: false;
-    initial-value: 0deg;
-    syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+  syntax: "<angle>";
 }
 
 /* ===================== */
