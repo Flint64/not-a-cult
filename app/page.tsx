@@ -199,9 +199,7 @@ export default function Home() {
                 />
                 <HoverCardContent className="flex w-64 flex-col gap-0.5">
                   <div className="font-semibold">_ season 1</div>
-                  <div>
-                    11/22
-                  </div>
+                  <div>11/22</div>
                   <div className="mt-1 text-xs text-muted-foreground">
                     Finished on {getRandomDate(start, end).toDateString()}
                   </div>
@@ -231,48 +229,6 @@ export default function Home() {
             </StackedProgressBar>
           </StackedProgressBarProvider>
         </div>
-
-        {/* <div className="flex flex-col gap-5 w-full max-w-sm">
-          <Progress
-            value={value}
-            className="w-full"
-            style={{
-              color: `hsl(${value * 1.2}, 100%, 40%)`,
-            }}
-          />
-          <Slider
-            value={value}
-            onValueChange={(value) => setValue(value as number)}
-            min={0}
-            max={100}
-            step={1}
-          />
-        </div> */}
-
-        {/* {arr.map((e, index) => {
-          return (
-            <div
-              key={index}
-              className="flex h-24 p-4 text-xl border-3 border-secondary mb-4 rounded-tl-lg rounded-br-lg "
-            >
-              <p>{e.name}&nbsp;-&nbsp;</p>
-              <p>{e.status}</p>
-            </div>
-          );
-        })} */}
-
-        {/* <div className="h-24 flex justify-center items-center relative">
-          <div className="absolute w-full h-full inset-0 rounded-lg bg-linear-to-br from-green-200 via-cyan-500 to-violet-500"></div>
-
-          <div className="absolute w-full h-full inset-0 rounded-lg bg-[radial-gradient(at_4%_6%,#93ffb6_0px,transparent_50%),radial-gradient(at_32%_71%,#28ffe4_0px,transparent_50%),radial-gradient(at_72%_81%,#106ee8_0px,transparent_50%),radial-gradient(at_82%_32%,#18556c_0px,transparent_50%)] bg-[#1e1e1e]"></div>
-          <div className="absolute w-full h-full inset-0 rounded-lg bg-[radial-gradient(at_34%_32%,#cbffce_0px,transparent_50%),radial-gradient(at_57%_11%,#90e0ab_0px,transparent_50%),radial-gradient(at_13%_100%,#4682b4_0px,transparent_50%),radial-gradient(at_94%_20%,#0fc1a1_0px,transparent_50%)] bg-[#cbffce]"></div>
-
-          <div className="relative w-[99%] h-[94%] bg-black rounded p-4">
-            <div className="text-white">
-              <p>this is some text here inside the thing</p>
-            </div>
-          </div>
-        </div> */}
       </main>
     </div>
   );
