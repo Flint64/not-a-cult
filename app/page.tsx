@@ -1,11 +1,5 @@
 "use client";
 
-import {
-  HoverCard,
-  HoverCardContent,
-  HoverCardTrigger,
-} from "@/components/ui/hover-card";
-import { Button } from "@/components/ui/button";
 import DisplayCard from "@/components/DisplayCard";
 import { getRandomDate } from "@/lib/functions/general";
 
@@ -128,7 +122,7 @@ Delighting the eye and conquering the heart, the breath-taking story of a friend
       >
         {arr.map((e, index) => {
           return <DisplayCard key={index} media={e} />;
-        })}       
+        })}
       </main>
     </div>
   );

@@ -1,8 +1,6 @@
 import {
   Card,
   CardContent,
-  CardDescription,
-  CardHeader,
   CardTitle,
 } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -21,8 +19,8 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { MouseEvent, useLayoutEffect, useRef, useState } from "react";
-import { ChevronDown, CircleMinus, CirclePlus } from "lucide-react";
+import { useLayoutEffect, useRef, useState } from "react";
+import { CircleMinus, CirclePlus } from "lucide-react";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export default function DisplayCard({ media }: { media: any }) {
@@ -59,44 +57,6 @@ export default function DisplayCard({ media }: { media: any }) {
         width={480}
         height={125}
       />
-      {/* <CardHeader className="-mt-4">
-        <div className="flex justify-between items-center">
-          <Tooltip>
-            <TooltipTrigger
-              render={
-                <CardTitle
-                  ref={titleRef}
-                  className="text-xl w-85 overflow-hidden whitespace-nowrap text-ellipsis mb-1"
-                >
-                  {media.name}
-                </CardTitle>
-              }
-            />
-            {overflow && (
-              <TooltipContent>
-                <p className="text-white">{media.name}</p>
-              </TooltipContent>
-            )}
-          </Tooltip>
-
-          <Badge
-            className={cn(
-              "bg-white text-black", // Base classes, applies to all
-              {
-                "bg-[hsl(120,100%,89.6%)]": media.status === "Complete",
-                "bg-[hsl(215,100%,89.6%)]": media.status === "Watching",
-                "bg-[hsl(55,100%,89.6%)]": media.status === "Pending",
-                "bg-[hsl(0,100%,89.6%)]": media.status === "Dropped",
-              },
-            )}
-          >
-            {media.status}
-          </Badge>
-        </div>
-        <CardDescription className="mt-1">
-          <RatingStars />
-        </CardDescription>
-      </CardHeader> */}
 
       <CardContent className="-mt-4 grid min-h-0 flex-1 grid-cols-[1fr_auto] grid-rows-[auto_auto_1fr_auto] items-center gap-x-2">
         {/* Row 1: title + status */}
@@ -192,64 +152,6 @@ export default function DisplayCard({ media }: { media: any }) {
           ))}
         </StackedProgressBar>
       </StackedProgressBarProvider>
-
-      {/* <CardContent className="flex justify-between">
-        <div>
-          <div>
-            <p className="text-muted-foreground w-[95%] -mt-1 mb-2 h-15 overflow-hidden text-ellipsis">
-              {media.description ?? "No Description Found"}
-            </p>
-          </div>
-          <p>
-            {progress} / {total}
-          </p>
-        </div>
-        <div className="flex gap-2 items-end">
-          {media.type.map((type: string, i: number) => {
-            return (
-              <Badge key={i} className="bg-[#FAF9F6] text-black">
-                {type}
-              </Badge>
-            );
-          })}
-        </div>
-      </CardContent>
-
-      
-      <StackedProgressBarProvider max={100}>
-        <StackedProgressBar className="mt-auto shrink-0 cursor-pointer border-b border-black">
-          {media.episodes?.map((eps: number, index: number) => (
-            <HoverCard key={index}>
-              <HoverCardTrigger
-                delay={150}
-                closeDelay={50}
-                render={
-                  <div className="flex-1 not-last:border-r-3 not-last:border-r-black border-t border-gray-300" />
-                }
-              >
-                <StackedProgressBarSegment
-                  value={eps ? ((media.progress?.[index] ?? 0) / eps) * 100 : 0}
-                />
-              </HoverCardTrigger>
-              <HoverCardContent
-                className="flex w-64 flex-col gap-0.5"
-                sideOffset={10}
-              >
-                <div className="font-semibold">
-                  {media.name} Season {index + 1}
-                </div>
-                <div>
-                  {media.progress[index] ?? 0} / {media.episodes[index]}
-                </div>
-                <RatingStars />
-                <div className="text-xs text-muted-foreground">
-                  Finished on {getRandomDate(start, end).toDateString()}
-                </div>
-              </HoverCardContent>
-            </HoverCard>
-          ))}
-        </StackedProgressBar>
-      </StackedProgressBarProvider> */}
     </Card>
   );
 }
