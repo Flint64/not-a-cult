@@ -41,7 +41,11 @@ export function StackedProgressBarSegment({
       aria-hidden={ariaHidden ?? true}
       {...{ ...props }}
       className={cn("h-full", className)}
-      style={{ width: `${(safeValue / max) * 100}%`, ...style }}
+      style={{
+        width: `${(safeValue / max) * 100}%`,
+        backgroundColor: `hsl(${value ?? 0 * 1.2}, 100%, 40%)`,
+        ...style,
+      }}
     />
   );
 }
@@ -79,7 +83,7 @@ export function StackedProgressBar({
       aria-valuetext={ariaValueText}
       {...props}
       className={cn(
-        "bg-muted flex h-3 overflow-hidden rounded-full",
+        "bg-muted/60 flex h-2 overflow-hidden rounded-none",
         className,
       )}
     />
