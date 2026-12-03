@@ -7,11 +7,15 @@ function Progress({
   className,
   children,
   value,
+  max = 100,
   ...props
 }: ProgressPrimitive.Root.Props) {
+  const pct = max ? ((value ?? 0) / max) * 100 : 0;
+
   return (
     <ProgressPrimitive.Root
       value={value}
+      max={max}
       data-slot="progress"
       className={cn("flex flex-wrap gap-3", className)}
       {...props}
@@ -19,9 +23,7 @@ function Progress({
       {children}
       <ProgressTrack>
         <ProgressIndicator
-          style={{
-            backgroundColor: `hsl(${value ?? 0 * 1.2}, 100%, 40%)`,
-          }}
+          style={{ backgroundColor: `hsl(${pct * 1.2}, 100%, 40%)` }}
         />
       </ProgressTrack>
     </ProgressPrimitive.Root>
