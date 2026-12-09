@@ -7,6 +7,7 @@ import { NuqsAdapter } from "nuqs/adapters/next/app";
 import { ThemeProvider } from "next-themes";
 import { Navbar } from "@/components/nav/navbar";
 import { Footer } from "@/components/nav/footer";
+import { getCurrentUser } from "@/lib/firebase/serverApp";
 // import { ServiceWorkerRegistration } from "@/components/service-worker-registration";
 
 const geistSans = Geist({
@@ -60,7 +61,7 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  // const { currentUser } = await getCurrentUser();
+  const { currentUser } = await getCurrentUser();
 
   return (
     <html lang="en" suppressHydrationWarning>
@@ -74,7 +75,14 @@ export default async function RootLayout({
           enableSystem={false}
           storageKey="theme"
         >
-          <Navbar />
+          {/* <Navbar initialUser={currentUser?.toJSON()} /> */}
+          <Navbar
+            initialUser={
+              currentUser
+                ? { uid: currentUser.uid, email: currentUser.email }
+                : undefined
+            }
+          />
 
           <div>
             <main className="flex flex-col gap-2 p-6 font-sans">

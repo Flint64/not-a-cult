@@ -1,6 +1,7 @@
 "use client";
-
+import { LoginForm } from "@/components/LoginForm";
 import MediaCard from "@/components/MediaCard";
+import { SignUpForm } from "@/components/SignUpForm";
 import { getRandomDate } from "@/lib/functions/general";
 
 export default function Home() {
@@ -126,6 +127,9 @@ Delighting the eye and conquering the heart, the breath-taking story of a friend
         {arr.map((e, index) => {
           return <MediaCard key={index} media={e} />;
         })}
+
+        <LoginForm />
+        <SignUpForm />
       </main>
     </div>
   );

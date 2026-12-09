@@ -21,8 +21,8 @@ import Image from "next/image";
 // } from "@/components/ui/sheet";
 // import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
 import Link from "next/link";
-import { useState } from "react";
-// import { useSession } from "@/hooks/use-session";
+import { useEffect, useState } from "react";
+import { SessionUser, useSession } from "@/hooks/use-session";
 // import { signOut } from "@/lib/firebase/actions";
 // import ThemeSelector from "../ui/themeChanger";
 // import { cn } from "@/lib/utils";
@@ -62,13 +62,12 @@ export function Navbar({
   initialUser,
   role,
 }: {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  initialUser?: any;
+  initialUser?: SessionUser;
   role?: UserRole;
 }) {
-  //   const user = useSession(initialUser);
+  const user = useSession(initialUser);
   //   const [sheetOpen, setSheetOpen] = useState(false);
-  const [active, setActive] = useState<string>("All Recipes");
+  // const [active, setActive] = useState<string>("All Recipes");
 
   //   const navItems: NavigationItem[] = [
   //     ...navigationItems,
@@ -85,7 +84,7 @@ export function Navbar({
           href="/"
           className="flex items-center gap-4"
           onClick={() => {
-            setActive("All Recipes");
+            // setActive("All Recipes");
           }}
         >
           <Image

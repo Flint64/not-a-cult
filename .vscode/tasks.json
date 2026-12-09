@@ -7,8 +7,13 @@
       "command": "pnpm install; pnpm run dev"
     },
     {
+      "label": "Firebase",
+      "type": "shell",
+      "command": "firebase emulators:start --import=./saved-data --export-on-exit"
+    },
+    {
       "label": "dev",
-      "dependsOn": ["Next"]
+      "dependsOn": ["Firebase", "Next"]
     },
     {
       "label": "PR",

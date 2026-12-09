@@ -82,7 +82,7 @@ export function MediaDialog({
           />
         </DialogHeader>
 
-        <div className="relative flex justify-center items-center py-2 -mt-3 -mb-3">
+        <div className="relative flex justify-center items-center py-2 -mt-3 -mb-3 mx-6">
           <Separator className="flex-1" />
           <span className="mx-3 text-xl text-muted-foreground">
             Description
@@ -126,7 +126,7 @@ export function MediaDialog({
           </Button>
         )}
 
-        <div className="relative flex items-center py-2 -mt-3">
+        <div className="relative flex items-center py-2 -mt-3 mx-6">
           <Separator className="flex-1" />
           <span className="mx-3 text-xl text-muted-foreground">
             General Info
@@ -183,7 +183,7 @@ export function MediaDialog({
         </div>
 
         {episodes.length > 0 && (
-          <div className="relative flex items-center py-2 -mt-3">
+          <div className="relative flex items-center py-2 -mt-3 mx-6">
             <Separator className="flex-1" />
             <span className="mx-3 text-xl text-muted-foreground">Seasons</span>
             <Separator className="flex-1" />
