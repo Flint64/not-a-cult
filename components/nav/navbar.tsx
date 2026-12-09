@@ -13,13 +13,7 @@ export function Navbar({ initialUser }: { initialUser?: SessionUser }) {
   return (
     <header className="sticky top-0 z-50 flex h-16 shrink-0 items-center justify-between px-4 bg-primary font-noto-serif">
       <div className="flex items-center gap-4">
-        <Link
-          href="/"
-          className="flex items-center gap-4"
-          onClick={() => {
-            // setActive("All Recipes");
-          }}
-        >
+        <Link href="/" className="flex items-center gap-4">
           <Image
             src="/images/not_a_cult.jpg"
             alt={""}
