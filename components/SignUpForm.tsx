@@ -6,28 +6,34 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import Link from "next/link";
 import { toast } from "sonner";
-import { credentialsSignInSchema } from "@/validation/user";
 import {
-    createUserWithEmailAndPassword,
+  createUserWithEmailAndPassword,
   signInWithGoogle,
 } from "@/lib/firebase/actions";
 import { Controller, useForm } from "react-hook-form";
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import { Card } from "./ui/card";
 import Image from "next/image";
+import { credentialsSignUpSchema } from "@/validation/user";
+import { useRouter } from "next/navigation";
 
 export function SignUpForm() {
-  const form = useForm<z.infer<typeof credentialsSignInSchema>>({
-    resolver: zodResolver(credentialsSignInSchema),
+  const form = useForm<z.infer<typeof credentialsSignUpSchema>>({
+    resolver: zodResolver(credentialsSignUpSchema),
     defaultValues: {
       email: "",
       password: "",
+      confirm: "",
     },
   });
 
-  async function onSubmit(values: z.infer<typeof credentialsSignInSchema>) {
+  const router = useRouter();
+
+  async function onSubmit(values: z.infer<typeof credentialsSignUpSchema>) {
     try {
       await createUserWithEmailAndPassword(values.email, values.password);
+      form.reset();
+      router.push("/");
     } catch {
       form.setError("root.serverError", {
         type: "manual",
@@ -37,7 +43,7 @@ export function SignUpForm() {
   }
 
   return (
-    <Card className="space-y-6 border-3 border-white rounded-tl-xl rounded-br-xl rounded-tr-none rounded-bl-none bg-primary text-white p-6">
+    <Card className="space-y-6 border-3 border-white rounded-tl-xl rounded-br-xl rounded-tr-none rounded-bl-none bg-primary text-white p-6 w-110">
       <div className="flex justify-center m-0 p-0">
         <Image
           className="m-0 p-0 flex"
@@ -52,9 +58,13 @@ export function SignUpForm() {
           variant="outline"
           className="w-full"
           onClick={() =>
-            signInWithGoogle().catch((e) =>
-              toast.error(String(e?.code ?? e?.message ?? e)),
-            )
+            signInWithGoogle()
+              .then(() => {
+                form.reset();
+                router.push("/");
+                toast.success("Account Created");
+              })
+              .catch((e) => toast.error(String(e?.code ?? e?.message ?? e)))
           }
         >
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
@@ -111,7 +121,23 @@ export function SignUpForm() {
                 {...field}
                 id={field.name}
                 type="password"
-                autoComplete="current-password"
+                aria-invalid={fieldState.invalid}
+              />
+              {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+            </Field>
+          )}
+        />
+
+        <Controller
+          control={form.control}
+          name="confirm"
+          render={({ field, fieldState }) => (
+            <Field data-invalid={fieldState.invalid}>
+              <FieldLabel htmlFor={field.name}>Confirm Password</FieldLabel>
+              <Input
+                {...field}
+                id={field.name}
+                type="password"
                 aria-invalid={fieldState.invalid}
               />
               {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
@@ -129,16 +155,13 @@ export function SignUpForm() {
           <Button
             variant="outline"
             type="submit"
-            className="w-30"
+            className="w-fit"
             disabled={form.formState.isSubmitting}
           >
             Create Account
           </Button>
           <div className="mt-4 text-center text-sm">
-            <Link
-              href="/password-reset"
-              className="underline underline-offset-4"
-            >
+            <Link href="/login" className="underline underline-offset-4">
               Back to sign in
             </Link>
           </div>

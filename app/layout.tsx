@@ -8,6 +8,7 @@ import { ThemeProvider } from "next-themes";
 import { Navbar } from "@/components/nav/navbar";
 import { Footer } from "@/components/nav/footer";
 import { getCurrentUser } from "@/lib/firebase/serverApp";
+import { Toaster } from "@/components/ui/sonner";
 // import { ServiceWorkerRegistration } from "@/components/service-worker-registration";
 
 const geistSans = Geist({
@@ -88,7 +89,7 @@ export default async function RootLayout({
             <main className="flex flex-col gap-2 p-6 font-sans">
               <NuqsAdapter defaultOptions={{ clearOnDefault: false }}>
                 {children}
-                {/* <Toaster richColors theme="light" /> */}
+                <Toaster richColors theme="light" />
               </NuqsAdapter>
             </main>
 

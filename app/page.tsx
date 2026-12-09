@@ -127,9 +127,6 @@ Delighting the eye and conquering the heart, the breath-taking story of a friend
         {arr.map((e, index) => {
           return <MediaCard key={index} media={e} />;
         })}
-
-        <LoginForm />
-        <SignUpForm />
       </main>
     </div>
   );

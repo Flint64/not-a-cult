@@ -16,6 +16,7 @@ import { Controller, useForm } from "react-hook-form";
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import { Card } from "./ui/card";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 
 export function LoginForm() {
   const form = useForm<z.infer<typeof credentialsSignInSchema>>({
@@ -26,9 +27,13 @@ export function LoginForm() {
     },
   });
 
+  const router = useRouter();
+
   async function onSubmit(values: z.infer<typeof credentialsSignInSchema>) {
     try {
       await signInWithEmailAndPassword(values.email, values.password);
+      form.reset();
+      router.push("/");
     } catch {
       form.setError("root.serverError", {
         type: "manual",
@@ -38,7 +43,7 @@ export function LoginForm() {
   }
 
   return (
-    <Card className="space-y-6 border-3 border-white rounded-tl-xl rounded-br-xl rounded-tr-none rounded-bl-none bg-primary text-white p-6">
+    <Card className="space-y-6 border-3 border-white rounded-tl-xl rounded-br-xl rounded-tr-none rounded-bl-none bg-primary text-white p-6 w-110">
       <div className="flex justify-center m-0 p-0">
         <Image
           className="m-0 p-0 flex"
@@ -53,9 +58,13 @@ export function LoginForm() {
           variant="outline"
           className="w-full"
           onClick={() =>
-            signInWithGoogle().catch((e) =>
-              toast.error(String(e?.code ?? e?.message ?? e)),
-            )
+            signInWithGoogle()
+              .then(() => {
+                router.push("/");
+                toast.success("Signed in");
+                form.reset();
+              })
+              .catch((e) => toast.error(String(e?.code ?? e?.message ?? e)))
           }
         >
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
@@ -130,22 +139,19 @@ export function LoginForm() {
           <Button
             variant="outline"
             type="submit"
-            className="w-20"
+            className="w-fit"
             disabled={form.formState.isSubmitting}
           >
             Login
           </Button>
           <div className="mt-4 text-center text-sm flex gap-10">
             <Link
-              href="/password-reset"
+              href="/forgot-password"
               className="underline underline-offset-4"
             >
               Forgot your password?
             </Link>
-            <Link
-              href="/password-reset"
-              className="underline underline-offset-4"
-            >
+            <Link href="/sign-up" className="underline underline-offset-4">
               Don't have an account?
             </Link>
           </div>
