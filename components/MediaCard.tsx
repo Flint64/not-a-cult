@@ -19,6 +19,15 @@ import { CircleMinus, CirclePlus } from "lucide-react";
 import { MediaDialog } from "./MediaDialog";
 import StatusBadge from "./StatusBadge";
 import { cn } from "cn";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export default function MediaCard({ media }: { media: any }) {
@@ -101,9 +110,28 @@ export default function MediaCard({ media }: { media: any }) {
               </TooltipContent>
             )}
           </Tooltip>
-          <div className="flex justify-end">
-            <StatusBadge status={media.status} />
-          </div>
+
+          <DropdownMenu>
+            <DropdownMenuTrigger
+              nativeButton={false}
+              render={
+                <div className="flex justify-end cursor-pointer">
+                  <StatusBadge status={media.status} />
+                </div>
+              }
+            />
+            <DropdownMenuContent className="w-40" align="start">
+              <DropdownMenuGroup>
+                <DropdownMenuLabel>Change Status</DropdownMenuLabel>
+                <DropdownMenuItem>Complete</DropdownMenuItem>
+                <DropdownMenuItem>Watching</DropdownMenuItem>
+                <DropdownMenuItem>Dropped</DropdownMenuItem>
+                <DropdownMenuItem>On Hold</DropdownMenuItem>
+                <DropdownMenuItem>Pending</DropdownMenuItem>
+              </DropdownMenuGroup>
+              <DropdownMenuSeparator />
+            </DropdownMenuContent>
+          </DropdownMenu>
 
           {/* Row 2: rating */}
           <div className="col-span-2 my-3.5">
