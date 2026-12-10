@@ -15,7 +15,7 @@ export default function Home() {
       status: "Watching",
       type: ["series"],
       date: getRandomDate(start, end),
-      progress: [6],
+      progress: [7],
       episodes: [9],
     },
     {
@@ -76,7 +76,7 @@ export default function Home() {
       type: ["anime"],
       genre: ["action", "comedy", "fantasy", "horror"],
       date: getRandomDate(start, end),
-      progress: [7],
+      progress: [9],
       episodes: [12, 11],
       img: "/images/dorohedoro2.jpeg",
       description:
