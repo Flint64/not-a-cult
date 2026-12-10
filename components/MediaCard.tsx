@@ -129,7 +129,6 @@ export default function MediaCard({ media }: { media: any }) {
                 <DropdownMenuItem>On Hold</DropdownMenuItem>
                 <DropdownMenuItem>Pending</DropdownMenuItem>
               </DropdownMenuGroup>
-              <DropdownMenuSeparator />
             </DropdownMenuContent>
           </DropdownMenu>
 

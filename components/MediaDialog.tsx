@@ -15,8 +15,15 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Separator } from "./ui/separator";
 import StatusBadge from "./StatusBadge";
 import { Badge } from "./ui/badge";
-import { Switch } from "./ui/switch";
 import { Progress } from "./ui/progress";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuTrigger,
+} from "./ui/dropdown-menu";
 
 interface MediaDialogProps {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -157,7 +164,26 @@ export function MediaDialog({
         <div className="flex justify-between px-4">
           <div>
             <p>Status:</p>
-            <StatusBadge status={media.status} />
+            <DropdownMenu>
+              <DropdownMenuTrigger
+                nativeButton={false}
+                render={
+                  <div className="cursor-pointer">
+                    <StatusBadge status={media.status} />
+                  </div>
+                }
+              />
+              <DropdownMenuContent className="w-40" align="start">
+                <DropdownMenuGroup>
+                  <DropdownMenuLabel>Change Status</DropdownMenuLabel>
+                  <DropdownMenuItem>Complete</DropdownMenuItem>
+                  <DropdownMenuItem>Watching</DropdownMenuItem>
+                  <DropdownMenuItem>Dropped</DropdownMenuItem>
+                  <DropdownMenuItem>On Hold</DropdownMenuItem>
+                  <DropdownMenuItem>Pending</DropdownMenuItem>
+                </DropdownMenuGroup>
+              </DropdownMenuContent>
+            </DropdownMenu>
           </div>
 
           <div>
