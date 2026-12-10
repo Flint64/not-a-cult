@@ -29,7 +29,7 @@ export function ForgotPassword() {
     try {
       await sendPasswordResetEmail(auth, values.email);
       toast.success("Password Reset Email Sent");
-      router.push('/login');
+      router.push("/login");
       form.reset();
     } catch {
       form.setError("root.serverError", {
