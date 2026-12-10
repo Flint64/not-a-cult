@@ -34,7 +34,7 @@ import {
 export default function MediaCard({ media }: { media: any }) {
   // Example: Random date between Jan 1, 2020 and today
   const start = new Date(2020, 0, 1); // Month is 0-indexed (0 = Jan)
-  const end = new Date();
+  const end = new Date(2026, 0, 11);
 
   const total = Array.isArray(media.episodes)
     ? media.episodes.reduce((acc: number, num: number) => acc + num, 0)

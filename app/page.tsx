@@ -5,7 +5,7 @@ import { getRandomDate } from "@/lib/functions/general";
 export default function Home() {
   // Example: Random date between Jan 1, 2020 and today
   const start = new Date(2020, 0, 1); // Month is 0-indexed (0 = Jan)
-  const end = new Date();
+  const end = new Date(2026, 0, 11);
 
   const arr = [
     {

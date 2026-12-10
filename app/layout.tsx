@@ -1,14 +1,13 @@
-import type { Metadata } from "next";
+// import type { Metadata } from "next";
 import { Geist, Geist_Mono, Noto_Sans, Noto_Serif } from "next/font/google";
 import "./globals.css";
-// import { Navbar } from "@/components/nav/navbar";
-// import { getCurrentUser } from "@/lib/firebase/serverApp";
 import { NuqsAdapter } from "nuqs/adapters/next/app";
 import { ThemeProvider } from "next-themes";
 import { Navbar } from "@/components/nav/navbar";
 import { Footer } from "@/components/nav/footer";
 import { getCurrentUser } from "@/lib/firebase/serverApp";
 import { Toaster } from "@/components/ui/sonner";
+import { Suspense } from "react";
 // import { ServiceWorkerRegistration } from "@/components/service-worker-registration";
 
 const geistSans = Geist({
@@ -57,13 +56,30 @@ const notoSerif = Noto_Serif({
 //   },
 // };
 
-export default async function RootLayout({
+function NavbarSkeleton() {
+  return (
+    <header className="sticky top-0 z-50 flex h-16 shrink-0 items-center justify-between px-4 bg-primary font-noto-serif" />
+  );
+}
+
+async function NavbarWithUser() {
+  const { currentUser } = await getCurrentUser();
+  return (
+    <Navbar
+      initialUser={
+        currentUser
+          ? { uid: currentUser.uid, email: currentUser.email }
+          : undefined
+      }
+    />
+  );
+}
+
+export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const { currentUser } = await getCurrentUser();
-
   return (
     <html lang="en" suppressHydrationWarning>
       <body
@@ -71,19 +87,14 @@ export default async function RootLayout({
       >
         <ThemeProvider
           attribute="class"
-          defaultTheme="theme-mint"
-          themes={["theme-mint"]}
+          defaultTheme="classic-dark"
+          themes={["classic-dark"]}
           enableSystem={false}
           storageKey="theme"
         >
-          {/* <Navbar initialUser={currentUser?.toJSON()} /> */}
-          <Navbar
-            initialUser={
-              currentUser
-                ? { uid: currentUser.uid, email: currentUser.email }
-                : undefined
-            }
-          />
+          <Suspense fallback={<NavbarSkeleton />}>
+            <NavbarWithUser />
+          </Suspense>
 
           <div>
             <main className="flex flex-col gap-2 p-6 font-sans">

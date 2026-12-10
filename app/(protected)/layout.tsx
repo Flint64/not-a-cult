@@ -1,12 +1,9 @@
 // app/(protected)/layout.tsx
-import { getCurrentUser } from "@/lib/firebase/serverApp";
+import { Suspense } from "react";
 import { redirect } from "next/navigation";
+import { getCurrentUser } from "@/lib/firebase/serverApp";
 
-export default async function ProtectedLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+async function AuthGate({ children }: { children: React.ReactNode }) {
   const { currentUser } = await getCurrentUser();
 
   if (!currentUser) {
@@ -14,4 +11,16 @@ export default async function ProtectedLayout({
   }
 
   return <>{children}</>;
+}
+
+export default function ProtectedLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <Suspense fallback={<div className="p-6">Loading...</div>}>
+      <AuthGate>{children}</AuthGate>
+    </Suspense>
+  );
 }
