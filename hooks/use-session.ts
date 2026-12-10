@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { setCookie, deleteCookie } from "cookies-next";
-import { onIdTokenChanged, User } from "firebase/auth";
+import { onIdTokenChanged } from "firebase/auth";
 import { auth } from "@/lib/firebase/clientApp";
 
 export type SessionUser = { uid: string; email: string | null };
