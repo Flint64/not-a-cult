@@ -1,7 +1,5 @@
 "use client";
-import { LoginForm } from "@/components/LoginForm";
 import MediaCard from "@/components/MediaCard";
-import { SignUpForm } from "@/components/SignUpForm";
 import { getRandomDate } from "@/lib/functions/general";
 
 export default function Home() {
