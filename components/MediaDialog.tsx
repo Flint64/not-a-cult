@@ -1,3 +1,5 @@
+"use client";
+
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -15,8 +17,15 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Separator } from "./ui/separator";
 import StatusBadge from "./StatusBadge";
 import { Badge } from "./ui/badge";
-import { Switch } from "./ui/switch";
 import { Progress } from "./ui/progress";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuTrigger,
+} from "./ui/dropdown-menu";
 
 interface MediaDialogProps {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -82,7 +91,7 @@ export function MediaDialog({
           />
         </DialogHeader>
 
-        <div className="relative flex justify-center items-center py-2 -mt-3 -mb-3">
+        <div className="relative flex justify-center items-center py-2 -mt-3 -mb-3 mx-6">
           <Separator className="flex-1" />
           <span className="mx-3 text-xl text-muted-foreground">
             Description
@@ -126,7 +135,7 @@ export function MediaDialog({
           </Button>
         )}
 
-        <div className="relative flex items-center py-2 -mt-3">
+        <div className="relative flex items-center py-2 -mt-3 mx-6">
           <Separator className="flex-1" />
           <span className="mx-3 text-xl text-muted-foreground">
             General Info
@@ -157,7 +166,26 @@ export function MediaDialog({
         <div className="flex justify-between px-4">
           <div>
             <p>Status:</p>
-            <StatusBadge status={media.status} />
+            <DropdownMenu>
+              <DropdownMenuTrigger
+                nativeButton={false}
+                render={
+                  <div className="cursor-pointer">
+                    <StatusBadge status={media.status} />
+                  </div>
+                }
+              />
+              <DropdownMenuContent className="w-40" align="start">
+                <DropdownMenuGroup>
+                  <DropdownMenuLabel>Change Status</DropdownMenuLabel>
+                  <DropdownMenuItem>Complete</DropdownMenuItem>
+                  <DropdownMenuItem>Watching</DropdownMenuItem>
+                  <DropdownMenuItem>Dropped</DropdownMenuItem>
+                  <DropdownMenuItem>On Hold</DropdownMenuItem>
+                  <DropdownMenuItem>Pending</DropdownMenuItem>
+                </DropdownMenuGroup>
+              </DropdownMenuContent>
+            </DropdownMenu>
           </div>
 
           <div>
@@ -183,7 +211,7 @@ export function MediaDialog({
         </div>
 
         {episodes.length > 0 && (
-          <div className="relative flex items-center py-2 -mt-3">
+          <div className="relative flex items-center py-2 -mt-3 mx-6">
             <Separator className="flex-1" />
             <span className="mx-3 text-xl text-muted-foreground">Seasons</span>
             <Separator className="flex-1" />

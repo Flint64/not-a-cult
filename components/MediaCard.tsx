@@ -1,3 +1,5 @@
+"use client";
+
 import { Card, CardContent, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import Image from "next/image";
@@ -19,12 +21,20 @@ import { CircleMinus, CirclePlus } from "lucide-react";
 import { MediaDialog } from "./MediaDialog";
 import StatusBadge from "./StatusBadge";
 import { cn } from "cn";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export default function MediaCard({ media }: { media: any }) {
   // Example: Random date between Jan 1, 2020 and today
   const start = new Date(2020, 0, 1); // Month is 0-indexed (0 = Jan)
-  const end = new Date();
+  const end = new Date(2026, 0, 11);
 
   const total = Array.isArray(media.episodes)
     ? media.episodes.reduce((acc: number, num: number) => acc + num, 0)
@@ -101,9 +111,27 @@ export default function MediaCard({ media }: { media: any }) {
               </TooltipContent>
             )}
           </Tooltip>
-          <div className="flex justify-end">
-            <StatusBadge status={media.status} />
-          </div>
+
+          <DropdownMenu>
+            <DropdownMenuTrigger
+              nativeButton={false}
+              render={
+                <div className="flex justify-end cursor-pointer">
+                  <StatusBadge status={media.status} />
+                </div>
+              }
+            />
+            <DropdownMenuContent className="w-40" align="start">
+              <DropdownMenuGroup>
+                <DropdownMenuLabel>Change Status</DropdownMenuLabel>
+                <DropdownMenuItem>Complete</DropdownMenuItem>
+                <DropdownMenuItem>Watching</DropdownMenuItem>
+                <DropdownMenuItem>Dropped</DropdownMenuItem>
+                <DropdownMenuItem>On Hold</DropdownMenuItem>
+                <DropdownMenuItem>Pending</DropdownMenuItem>
+              </DropdownMenuGroup>
+            </DropdownMenuContent>
+          </DropdownMenu>
 
           {/* Row 2: rating */}
           <div className="col-span-2 my-3.5">

@@ -1,12 +1,11 @@
 "use client";
-
 import MediaCard from "@/components/MediaCard";
 import { getRandomDate } from "@/lib/functions/general";
 
 export default function Home() {
   // Example: Random date between Jan 1, 2020 and today
   const start = new Date(2020, 0, 1); // Month is 0-indexed (0 = Jan)
-  const end = new Date();
+  const end = new Date(2026, 0, 11);
 
   const arr = [
     {
@@ -14,7 +13,7 @@ export default function Home() {
       status: "Watching",
       type: ["series"],
       date: getRandomDate(start, end),
-      progress: [6],
+      progress: [7],
       episodes: [9],
     },
     {
@@ -75,7 +74,7 @@ export default function Home() {
       type: ["anime"],
       genre: ["action", "comedy", "fantasy", "horror"],
       date: getRandomDate(start, end),
-      progress: [7],
+      progress: [9],
       episodes: [12, 11],
       img: "/images/dorohedoro2.jpeg",
       description:

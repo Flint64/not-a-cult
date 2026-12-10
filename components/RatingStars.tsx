@@ -64,10 +64,6 @@ export default function RatingStars() {
   );
 }
 
-
-
-
-
 // import { cn } from "cn";
 // import { Star, StarHalf } from "lucide-react";
 // import { useEffect, useState, type MouseEvent } from "react";
@@ -175,10 +171,10 @@ export default function RatingStars() {
 // }
 
 // /**
-//  * 
-//  * 
+//  *
+//  *
 //  {star ? (
 // ) : (
 // )}
-//  * 
+//  *
 //  */

@@ -1,0 +1,11 @@
+{
+  "version": "15.13.0",
+  "auth": {
+    "version": "15.13.0",
+    "path": "auth_export"
+  },
+  "storage": {
+    "version": "15.13.0",
+    "path": "storage_export"
+  }
+}
