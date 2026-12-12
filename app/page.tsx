@@ -1,131 +1,385 @@
-"use client";
-import MediaCard from "@/components/MediaCard";
-import { getRandomDate } from "@/lib/functions/general";
+import MediaSearchCard from "@/components/MediaSearchCard";
+import { getMediaList } from "./(unprotected)/actions";
 
-export default function Home() {
-  // Example: Random date between Jan 1, 2020 and today
-  const start = new Date(2020, 0, 1); // Month is 0-indexed (0 = Jan)
-  const end = new Date(2026, 0, 11);
+export default async function Home() {
+  // const mediaList = await getMediaList();
+  // console.log(mediaList);
 
-  const arr = [
+  const mediaList = [
     {
-      name: "Plur1bus",
-      status: "Watching",
-      type: ["series"],
-      date: getRandomDate(start, end),
-      progress: [7],
-      episodes: [9],
-    },
-    {
-      name: "Dark Matter",
-      status: "Pending",
-      type: ["series"],
-      date: getRandomDate(start, end),
-      progress: [],
-      episodes: [9, 10],
-    },
-    {
-      name: "Kingsman",
-      status: "Complete",
-      type: ["movie"],
-      date: getRandomDate(start, end),
-      progress: null,
-      total: null,
-    },
-    {
-      name: "Invincible",
-      status: "Watching",
-      type: ["series"],
-      date: getRandomDate(start, end),
-      progress: [8, 8, 7],
-      episodes: [8, 8, 8, 8],
-      img: "/images/invincible.jpg",
+      id: 1,
+      title: "Cowboy Bebop",
+      types: ["anime"],
+      image: null,
       description:
-        "INVINCIBLE is an adult animated superhero series that revolves around 17-year-old Mark Grayson, who's just like every other guy his age — except his father is the most powerful superhero on the planet, Omni-Man. But as Mark develops powers of his own, he discovers his father's legacy may not be as heroic as it seems.",
-      genre: ["Superhero", "Action", "Drama"],
+        "A crew of bounty hunters drifts through the solar system chasing bounties and outrunning their pasts.",
+      releaseDate: "1998-04-03",
+      airingStatus: "ended",
+      runtime: null,
+      createdAt: "2026-12-11T22:54:41.230Z",
+      updatedAt: "2026-12-11T22:54:41.230Z",
+      seasons: [
+        {
+          id: 1,
+          mediaId: 1,
+          seasonNumber: 1,
+          episodeCount: 26,
+        },
+      ],
     },
     {
-      name: "Rick and Morty",
-      status: "Watching",
-      type: ["series"],
-      genre: ["animated", "adventure", "sci-fi"],
-      date: getRandomDate(start, end),
-      progress: [11, 10, 10, 6],
-      img: "/images/R&M.jpg",
-      episodes: [11, 10, 10, 10, 10, 10, 10, 10, 10],
+      id: 2,
+      title: "Fullmetal Alchemist: Brotherhood",
+      types: ["anime"],
+      image: null,
       description:
-        "The fractured domestic lives of a nihilistic mad scientist and his anxious grandson are further complicated by their inter-dimensional misadventures.",
+        "Two brothers search for the Philosopher's Stone to restore their bodies after a failed alchemical ritual.",
+      releaseDate: "2009-04-05",
+      airingStatus: "ended",
+      runtime: null,
+      createdAt: "2026-12-11T22:54:41.230Z",
+      updatedAt: "2026-12-11T22:54:41.230Z",
+      seasons: [
+        {
+          id: 2,
+          mediaId: 2,
+          seasonNumber: 1,
+          episodeCount: 64,
+        },
+      ],
     },
     {
-      name: "Gravity Falls",
-      status: "Complete",
-      type: ["series"],
-      genre: ["adventure", "mystery", "animated"],
-      date: getRandomDate(start, end),
-      progress: [20, 5],
-      img: "/images/postcard.jpg",
-      episodes: [20, 20],
+      id: 3,
+      title: "Attack on Titan",
+      types: ["anime"],
+      image: null,
       description:
-        "\tTwin siblings Dipper and Mabel Pines spend the summer at their great-uncle's tourist trap in the enigmatic Gravity Falls, Oregon.",
+        "Humanity lives behind enormous walls to survive man-eating Titans, until the walls are breached.",
+      releaseDate: "2013-04-07",
+      airingStatus: "ended",
+      runtime: null,
+      createdAt: "2026-12-11T22:54:41.230Z",
+      updatedAt: "2026-12-11T22:54:41.230Z",
+      seasons: [
+        {
+          id: 3,
+          mediaId: 3,
+          seasonNumber: 1,
+          episodeCount: 25,
+        },
+        {
+          id: 4,
+          mediaId: 3,
+          seasonNumber: 2,
+          episodeCount: 12,
+        },
+        {
+          id: 5,
+          mediaId: 3,
+          seasonNumber: 3,
+          episodeCount: 22,
+        },
+        {
+          id: 6,
+          mediaId: 3,
+          seasonNumber: 4,
+          episodeCount: 28,
+        },
+      ],
     },
     {
-      name: "Dorohedoro",
-      status: "Watching",
-      type: ["anime"],
-      genre: ["action", "comedy", "fantasy", "horror"],
-      date: getRandomDate(start, end),
-      progress: [9],
-      episodes: [12, 11],
-      img: "/images/dorohedoro2.jpeg",
+      id: 4,
+      title: "Frieren: Beyond Journey's End",
+      types: ["anime"],
+      image: null,
       description:
-        `\tHole—a dark, decrepit, and disorderly district where the strong prey on the weak and death is an ordinary occurrence—is all but befitting of the name given to it. A realm separated from law and ethics, it is a testing ground to the magic users who dominate it. As a race occupying the highest rungs of their society, the magic users think of the denizens of Hole as no more than insects. Murdered, mutilated, and made experiments without a second thought, the powerless Hole dwellers litter the halls of Hole's hospital on a daily basis.` +
-        `\n\nPossessing free access to and from the cesspool, and with little challenge to their authority, the magic users appear indomitable to most—aside for a few. Caiman, more reptile than man, is one such individual. He hunts them on a heedless quest for answers with only a trusted pair of bayonets and his immunity to magic. Cursed by his appearance and tormented by nightmares, magic users are his only clue to restoring his life to normal. With his biggest obstacle being his stomach, his female companion Nikaidou, who runs the restaurant Hungry Bug, is his greatest ally.`,
+        "After the hero's party defeats the Demon King, an elf mage reflects on time, memory, and the people she outlives.",
+      releaseDate: "2023-09-29",
+      airingStatus: "ongoing",
+      runtime: null,
+      createdAt: "2026-12-11T22:54:41.230Z",
+      updatedAt: "2026-12-11T22:54:41.230Z",
+      seasons: [
+        {
+          id: 7,
+          mediaId: 4,
+          seasonNumber: 1,
+          episodeCount: 28,
+        },
+        {
+          id: 8,
+          mediaId: 4,
+          seasonNumber: 2,
+          episodeCount: 10,
+        },
+      ],
     },
     {
-      name: "The Secret World of Arrietty",
-      status: "Complete",
-      type: ["anime", "movie"],
-      date: getRandomDate(start, end),
-      progress: null,
-      total: null,
-      img: "/images/arrietty_large.jpg",
-      description: `\tWhile spending the summer at his aunt's house, the young but sickly Shou makes an amazing discovery: after following the house cat into the bushes, he gets a glimpse of a miniature girl about the size of his finger! Calling her kind "Borrowers," as they survive on tiny bits of human possessions, the girl introduces herself as Arrietty. As he discovers that she lives in the house basement with her parents, Pod and Homily, Shou becomes imaginably excited at the idea of such unique neighbors.
-
-However, he fails to understand the adversities they face on a daily basis. In addition to keeping their existence hidden, they must also embark on perilous adventures into human territory, from the house to the outdoors, in order to make a living. Despite her parents' warnings, Arrietty befriends Shou, stirring up unexpected events that may change their lives forever.
-
-Delighting the eye and conquering the heart, the breath-taking story of a friendship transcending the tensions between two different human kinds begins.`,
+      id: 5,
+      title: "Spy x Family",
+      types: ["anime"],
+      image: null,
+      description:
+        "A spy, an assassin, and a telepath pose as a family for the sake of a covert mission.",
+      releaseDate: "2022-04-09",
+      airingStatus: "ongoing",
+      runtime: 22,
+      createdAt: "2026-12-11T22:54:41.230Z",
+      updatedAt: "2026-12-11T22:54:41.230Z",
+      seasons: [
+        {
+          id: 9,
+          mediaId: 5,
+          seasonNumber: 1,
+          episodeCount: 25,
+        },
+        {
+          id: 10,
+          mediaId: 5,
+          seasonNumber: 2,
+          episodeCount: 12,
+        },
+      ],
     },
     {
-      name: "Superbad",
-      status: "Dropped",
-      type: ["movie"],
-      date: getRandomDate(start, end),
-      progress: null,
-      total: null,
+      id: 6,
+      title: "Spirited Away",
+      types: ["anime", "movie"],
+      image: null,
+      description:
+        "A young girl wanders into a world of spirits and must work in a bathhouse to free her parents.",
+      releaseDate: "2001-07-20",
+      airingStatus: null,
+      runtime: 125,
+      createdAt: "2026-12-11T22:54:41.230Z",
+      updatedAt: "2026-12-11T22:54:41.230Z",
+      seasons: [],
     },
     {
-      name: "The League of Extraordinary Gentlemen 2: Electric Boogaloo",
-      status: "Complete",
-      type: ["movie"],
-      date: getRandomDate(start, end),
-      progress: null,
-      total: null,
+      id: 7,
+      title: "Your Name.",
+      types: ["anime", "movie"],
+      image: null,
+      description:
+        "Two strangers mysteriously swap bodies and try to find each other across time and distance.",
+      releaseDate: "2016-08-26",
+      airingStatus: null,
+      runtime: 107,
+      createdAt: "2026-12-11T22:54:41.230Z",
+      updatedAt: "2026-12-11T22:54:41.230Z",
+      seasons: [],
+    },
+    {
+      id: 8,
+      title: "Inception",
+      types: ["movie"],
+      image: null,
+      description:
+        "A thief who steals secrets through shared dreams is offered a chance at redemption: plant an idea instead.",
+      releaseDate: "2010-07-16",
+      airingStatus: null,
+      runtime: 148,
+      createdAt: "2026-12-11T22:54:41.230Z",
+      updatedAt: "2026-12-11T22:54:41.230Z",
+      seasons: [],
+    },
+    {
+      id: 9,
+      title: "Parasite",
+      types: ["movie"],
+      image: null,
+      description:
+        "A struggling family schemes its way into the lives of a wealthy household, with unforeseen consequences.",
+      releaseDate: "2019-05-30",
+      airingStatus: null,
+      runtime: 132,
+      createdAt: "2026-12-11T22:54:41.230Z",
+      updatedAt: "2026-12-11T22:54:41.230Z",
+      seasons: [],
+    },
+    {
+      id: 10,
+      title: "The Dark Knight",
+      types: ["movie"],
+      image: null,
+      description:
+        "Batman faces the Joker, a chaotic criminal mastermind who pushes Gotham to its breaking point.",
+      releaseDate: "2008-07-18",
+      airingStatus: null,
+      runtime: 152,
+      createdAt: "2026-12-11T22:54:41.230Z",
+      updatedAt: "2026-12-11T22:54:41.230Z",
+      seasons: [],
+    },
+    {
+      id: 11,
+      title: "Breaking Bad",
+      types: ["series"],
+      image: null,
+      description:
+        "A high school chemistry teacher diagnosed with cancer turns to manufacturing methamphetamine.",
+      releaseDate: "2008-01-20",
+      airingStatus: "ended",
+      runtime: null,
+      createdAt: "2026-12-11T22:54:41.230Z",
+      updatedAt: "2026-12-11T22:54:41.230Z",
+      seasons: [
+        {
+          id: 11,
+          mediaId: 11,
+          seasonNumber: 1,
+          episodeCount: 7,
+        },
+        {
+          id: 12,
+          mediaId: 11,
+          seasonNumber: 2,
+          episodeCount: 13,
+        },
+        {
+          id: 13,
+          mediaId: 11,
+          seasonNumber: 3,
+          episodeCount: 13,
+        },
+        {
+          id: 14,
+          mediaId: 11,
+          seasonNumber: 4,
+          episodeCount: 13,
+        },
+        {
+          id: 15,
+          mediaId: 11,
+          seasonNumber: 5,
+          episodeCount: 16,
+        },
+      ],
+    },
+    {
+      id: 12,
+      title: "Severance",
+      types: ["series"],
+      image: null,
+      description:
+        "Employees at a mysterious company undergo a procedure that splits their work and personal memories.",
+      releaseDate: "2022-02-18",
+      airingStatus: "ongoing",
+      runtime: null,
+      createdAt: "2026-12-11T22:54:41.230Z",
+      updatedAt: "2026-12-11T22:54:41.230Z",
+      seasons: [
+        {
+          id: 16,
+          mediaId: 12,
+          seasonNumber: 1,
+          episodeCount: 9,
+        },
+        {
+          id: 17,
+          mediaId: 12,
+          seasonNumber: 2,
+          episodeCount: 10,
+        },
+      ],
+    },
+    {
+      id: 13,
+      title: "The Bear",
+      types: ["series"],
+      image: null,
+      description:
+        "A fine-dining chef returns to Chicago to run his late brother's chaotic sandwich shop.",
+      releaseDate: "2022-06-23",
+      airingStatus: "ongoing",
+      runtime: null,
+      createdAt: "2026-12-11T22:54:41.230Z",
+      updatedAt: "2026-12-11T22:54:41.230Z",
+      seasons: [
+        {
+          id: 18,
+          mediaId: 13,
+          seasonNumber: 1,
+          episodeCount: 8,
+        },
+        {
+          id: 19,
+          mediaId: 13,
+          seasonNumber: 2,
+          episodeCount: 10,
+        },
+        {
+          id: 20,
+          mediaId: 13,
+          seasonNumber: 3,
+          episodeCount: 10,
+        },
+        {
+          id: 21,
+          mediaId: 13,
+          seasonNumber: 4,
+          episodeCount: 10,
+        },
+      ],
+    },
+    {
+      id: 14,
+      title: "Stranger Things",
+      types: ["series"],
+      image: null,
+      description:
+        "A small town's children confront secret experiments and a parallel dimension known as the Upside Down.",
+      releaseDate: "2016-07-15",
+      airingStatus: "ended",
+      runtime: null,
+      createdAt: "2026-12-11T22:54:41.230Z",
+      updatedAt: "2026-12-11T22:54:41.230Z",
+      seasons: [
+        {
+          id: 22,
+          mediaId: 14,
+          seasonNumber: 1,
+          episodeCount: 8,
+        },
+        {
+          id: 23,
+          mediaId: 14,
+          seasonNumber: 2,
+          episodeCount: 9,
+        },
+        {
+          id: 24,
+          mediaId: 14,
+          seasonNumber: 3,
+          episodeCount: 8,
+        },
+        {
+          id: 25,
+          mediaId: 14,
+          seasonNumber: 4,
+          episodeCount: 9,
+        },
+        {
+          id: 26,
+          mediaId: 14,
+          seasonNumber: 5,
+          episodeCount: 8,
+        },
+      ],
     },
   ];
 
   return (
     <div className="w-full mb-5">
-      <main
-        className="grid gap-6 mx-auto mb-8"
-        style={{
-          gridTemplateColumns: "repeat(auto-fill, 450px)",
-          justifyContent: "center",
-        }}
-      >
-        {arr.map((e, index) => {
-          return <MediaCard key={index} media={e} />;
+      <main className="flex flex-wrap gap-6 mx-auto mb-8 w-[90%] justify-center">
+        {mediaList.map((e, index) => {
+          return <MediaSearchCard key={index} media={e} />;
         })}
       </main>
+      ;
     </div>
   );
+}
+
+{
 }

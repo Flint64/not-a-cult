@@ -12,6 +12,10 @@
     {
       "label": "PR",
       "task": "PR"
+    },
+    {
+      "label": "Seed",
+      "task": "Seed"
     }
   ]
 }

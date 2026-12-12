@@ -18,6 +18,10 @@ const badgeVariants = cva(
         ghost:
           "hover:bg-muted hover:text-muted-foreground dark:hover:bg-muted/50",
         link: "text-primary underline-offset-4 hover:underline",
+        airingStatus: "bg-white text-black",
+        anime: "bg-purple-300 text-black",
+        movie: "bg-blue-300 text-black",
+        series: "bg-green-300 text-black",
       },
     },
     defaultVariants: {

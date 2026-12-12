@@ -7,13 +7,25 @@
       "command": "pnpm install; pnpm run dev"
     },
     {
+      "label": "Drizzle Studio",
+      "type": "shell",
+      "command": "pnpm drizzle-kit studio"
+    },
+    {
       "label": "Firebase",
       "type": "shell",
       "command": "firebase emulators:start --import=./saved-data --export-on-exit"
     },
     {
+      "label": "Seed",
+      "type": "shell",
+      "command": "npx tsx --env-file=.env.local db/seed.ts",
+      // "command": "npx tsx db/seed.ts",
+      // "args": ["db/seed.mjs"]
+    },
+    {
       "label": "dev",
-      "dependsOn": ["Firebase", "Next"]
+      "dependsOn": ["Drizzle Studio", "Firebase", "Next"]
     },
     {
       "label": "PR",
