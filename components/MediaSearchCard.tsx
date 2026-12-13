@@ -1,15 +1,21 @@
+"use client";
+
 import Image from "next/image";
 import { Card } from "./ui/card";
 import type { MediaWithSeasons } from "@/db/schema";
 import { formatRuntime } from "@/lib/functions/general";
 import { Badge } from "./ui/badge";
 import { CirclePlus } from "lucide-react";
+import { searchOptions, searchParsers } from "@/lib/search-params";
+import { useQueryStates } from "nuqs";
 
 export default function MediaSearchCard({
   media,
 }: {
   media: MediaWithSeasons;
 }) {
+  const [, setFilters] = useQueryStates(searchParsers, searchOptions);
+
   return (
     <Card className="w-full h-fit md:w-fit md:h-33 border-3 border-white rounded-tl-xl rounded-br-xl rounded-tr-none rounded-bl-none bg-primary text-white m-0 p-0 flex gap-1 md:flex-row items-center">
       <div>
@@ -52,7 +58,12 @@ export default function MediaSearchCard({
           <div className="flex  items-center gap-2">
             {media.types.map((type, index) => {
               return (
-                <Badge className="cursor-pointer" key={index} variant={type}>
+                <Badge
+                  className="cursor-pointer"
+                  key={index}
+                  variant={type}
+                  onClick={() => setFilters({ types: [type], page: 1 })}
+                >
                   {type}
                 </Badge>
               );
