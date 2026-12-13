@@ -25,7 +25,7 @@ export default function MediaSearchCard({
         <div>
           <span className="flex justify-between items-center">
             <h1 className="text-xl">{media.title}</h1>
-            <CirclePlus className="cursor-pointer hover:text-green-400"/>
+            <CirclePlus className="cursor-pointer hover:text-green-400" />
           </span>
           <p className="text-muted-foreground line-clamp-3 md:line-clamp-2">
             {media.description}
@@ -52,7 +52,7 @@ export default function MediaSearchCard({
           <div className="flex  items-center gap-2">
             {media.types.map((type, index) => {
               return (
-                <Badge key={index} variant={type}>
+                <Badge className="cursor-pointer" key={index} variant={type}>
                   {type}
                 </Badge>
               );
