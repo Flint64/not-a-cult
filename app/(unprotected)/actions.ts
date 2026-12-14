@@ -1,7 +1,7 @@
 import { db } from "@/db";
 import { media } from "@/db/schema";
 import { MEDIA_TYPES } from "@/validation/search";
-import { and, eq, or, ilike, arrayOverlaps } from "drizzle-orm";
+import { and, ilike, arrayOverlaps } from "drizzle-orm";
 
 const escapeLike = (s: string) => s.replace(/[\\%_]/g, "\\$&");
 
