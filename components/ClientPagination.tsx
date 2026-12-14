@@ -36,7 +36,7 @@ export default function ClientPagination({
     const next = Math.min(Math.max(1, page), totalPages);
     if (next === current) return;
     setFilters({ page: next });
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0 });
   }
 
   if (totalPages <= 1) return null;
