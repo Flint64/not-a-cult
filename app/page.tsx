@@ -1,9 +1,9 @@
 import MediaSearchCard from "@/components/MediaSearchCard";
-import { getMediaList } from "./(unprotected)/actions";
 import ClientSearch from "@/components/ClientSearch";
 import ClientPagination from "@/components/ClientPagination";
 import { loadCommonParams } from "@/lib/search-params";
 import { SearchParams } from "nuqs/server";
+import { getCatalogList } from "./(unprotected)/actions";
 
 export default async function Home({
   searchParams,
@@ -11,7 +11,7 @@ export default async function Home({
   searchParams: Promise<SearchParams>;
 }) {
   const params = await loadCommonParams(searchParams);
-  const { items, totalPages } = await getMediaList(params);
+  const { items, totalPages } = await getCatalogList(params);
 
   return (
     <div className="w-full mb-5 flex flex-col items-center">

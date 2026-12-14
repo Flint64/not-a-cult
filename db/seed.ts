@@ -35,11 +35,7 @@ const {
 
 type MediaType = "anime" | "movie" | "series";
 type TrackingStatus =
-  | "plan_to_watch"
-  | "watching"
-  | "completed"
-  | "on_hold"
-  | "dropped";
+  "plan_to_watch" | "watching" | "completed" | "on_hold" | "dropped";
 type ListRole = "owner" | "editor" | "viewer";
 
 // ---------- Seed data ----------
@@ -191,10 +187,26 @@ type Username = (typeof USERNAMES)[number];
 
 const seedUsers: { username: Username; firebaseUid: string; email: string }[] =
   [
-    { username: "Jyxy", firebaseUid: "seed-firebase-uid-jyxy", email: "jyxy@example.com" },
-    { username: "Rachel24242", firebaseUid: "seed-firebase-uid-rachel24242", email: "rachel24242@example.com" },
-    { username: "LiminalAutumn", firebaseUid: "seed-firebase-uid-liminalautumn", email: "liminalautumn@example.com" },
-    { username: "hego64", firebaseUid: "seed-firebase-uid-hego64", email: "hego64@example.com" },
+    {
+      username: "Jyxy",
+      firebaseUid: "seed-firebase-uid-jyxy",
+      email: "jyxy@example.com",
+    },
+    {
+      username: "Rachel24242",
+      firebaseUid: "seed-firebase-uid-rachel24242",
+      email: "rachel24242@example.com",
+    },
+    {
+      username: "LiminalAutumn",
+      firebaseUid: "seed-firebase-uid-liminalautumn",
+      email: "liminalautumn@example.com",
+    },
+    {
+      username: "hego64",
+      firebaseUid: "seed-firebase-uid-hego64",
+      email: "hego64@example.com",
+    },
   ];
 
 // Personal ratings (0-10, half-star steps). Independent of any list.
@@ -209,7 +221,12 @@ interface RatingEntry {
 const ratings: RatingEntry[] = [
   // Jyxy
   { user: "Jyxy", title: "Cowboy Bebop", rating: 10, seasonRatings: [10] },
-  { user: "Jyxy", title: "Frieren: Beyond Journey's End", rating: 9, seasonRatings: [10, null] },
+  {
+    user: "Jyxy",
+    title: "Frieren: Beyond Journey's End",
+    rating: 9,
+    seasonRatings: [10, null],
+  },
   { user: "Jyxy", title: "Spirited Away", rating: 9 },
   { user: "Jyxy", title: "Severance", rating: 9, seasonRatings: [9, null] },
   { user: "Jyxy", title: "The Bear", rating: 7 },
@@ -217,20 +234,55 @@ const ratings: RatingEntry[] = [
   // Rachel24242
   { user: "Rachel24242", title: "Your Name.", rating: 10 },
   { user: "Rachel24242", title: "Parasite", rating: 10 },
-  { user: "Rachel24242", title: "Stranger Things", rating: 8, seasonRatings: [9, 8, 7, 9, 8] },
-  { user: "Rachel24242", title: "Spy x Family", rating: 8, seasonRatings: [8, null] },
+  {
+    user: "Rachel24242",
+    title: "Stranger Things",
+    rating: 8,
+    seasonRatings: [9, 8, 7, 9, 8],
+  },
+  {
+    user: "Rachel24242",
+    title: "Spy x Family",
+    rating: 8,
+    seasonRatings: [8, null],
+  },
 
   // LiminalAutumn
-  { user: "LiminalAutumn", title: "Severance", rating: 10, seasonRatings: [10, 9] },
+  {
+    user: "LiminalAutumn",
+    title: "Severance",
+    rating: 10,
+    seasonRatings: [10, 9],
+  },
   { user: "LiminalAutumn", title: "Inception", rating: 8 },
   { user: "LiminalAutumn", title: "Your Name.", rating: 9 },
-  { user: "LiminalAutumn", title: "Breaking Bad", rating: 9, seasonRatings: [9, 9, null] },
+  {
+    user: "LiminalAutumn",
+    title: "Breaking Bad",
+    rating: 9,
+    seasonRatings: [9, 9, null],
+  },
   { user: "LiminalAutumn", title: "Stranger Things", rating: 5 },
 
   // hego64
-  { user: "hego64", title: "Attack on Titan", rating: 9, seasonRatings: [9, 8, 9, 8] },
-  { user: "hego64", title: "Fullmetal Alchemist: Brotherhood", rating: 10, seasonRatings: [10] },
-  { user: "hego64", title: "Breaking Bad", rating: 10, seasonRatings: [9, 10, 10, null] },
+  {
+    user: "hego64",
+    title: "Attack on Titan",
+    rating: 9,
+    seasonRatings: [9, 8, 9, 8],
+  },
+  {
+    user: "hego64",
+    title: "Fullmetal Alchemist: Brotherhood",
+    rating: 10,
+    seasonRatings: [10],
+  },
+  {
+    user: "hego64",
+    title: "Breaking Bad",
+    rating: 10,
+    seasonRatings: [9, 10, 10, null],
+  },
   { user: "hego64", title: "The Dark Knight", rating: 9 },
 ];
 
@@ -268,9 +320,27 @@ const listSeeds: ListSeed[] = [
       { user: "Rachel24242", role: "viewer" },
     ],
     items: [
-      { title: "Severance", addedBy: "hego64", status: "watching", startedAt: "2026-10-10", progress: [9, 6] },
-      { title: "Breaking Bad", addedBy: "LiminalAutumn", status: "watching", startedAt: "2026-08-15", progress: [7, 13, 13, 6] },
-      { title: "The Bear", addedBy: "hego64", status: "on_hold", startedAt: "2026-06-01", progress: [8, 10, 3] },
+      {
+        title: "Severance",
+        addedBy: "hego64",
+        status: "watching",
+        startedAt: "2026-10-10",
+        progress: [9, 6],
+      },
+      {
+        title: "Breaking Bad",
+        addedBy: "LiminalAutumn",
+        status: "watching",
+        startedAt: "2026-08-15",
+        progress: [7, 13, 13, 6],
+      },
+      {
+        title: "The Bear",
+        addedBy: "hego64",
+        status: "on_hold",
+        startedAt: "2026-06-01",
+        progress: [8, 10, 3],
+      },
     ],
   },
   {
@@ -283,9 +353,25 @@ const listSeeds: ListSeed[] = [
       { user: "Jyxy", role: "viewer" },
     ],
     items: [
-      { title: "Inception", addedBy: "hego64", status: "completed", startedAt: "2026-09-12", finishedAt: "2026-09-12" },
-      { title: "Parasite", addedBy: "Rachel24242", status: "completed", startedAt: "2026-07-04", finishedAt: "2026-07-04" },
-      { title: "The Dark Knight", addedBy: "LiminalAutumn", status: "plan_to_watch" },
+      {
+        title: "Inception",
+        addedBy: "hego64",
+        status: "completed",
+        startedAt: "2026-09-12",
+        finishedAt: "2026-09-12",
+      },
+      {
+        title: "Parasite",
+        addedBy: "Rachel24242",
+        status: "completed",
+        startedAt: "2026-07-04",
+        finishedAt: "2026-07-04",
+      },
+      {
+        title: "The Dark Knight",
+        addedBy: "LiminalAutumn",
+        status: "plan_to_watch",
+      },
     ],
   },
   {
@@ -298,10 +384,34 @@ const listSeeds: ListSeed[] = [
       { user: "Rachel24242", role: "editor" },
     ],
     items: [
-      { title: "Spirited Away", addedBy: "Jyxy", status: "completed", startedAt: "2026-03-14", finishedAt: "2026-03-14" },
-      { title: "Your Name.", addedBy: "Rachel24242", status: "completed", startedAt: "2026-05-22", finishedAt: "2026-05-22" },
-      { title: "Frieren: Beyond Journey's End", addedBy: "LiminalAutumn", status: "watching", startedAt: "2026-11-02", progress: [28, 4] },
-      { title: "Spy x Family", addedBy: "hego64", status: "watching", startedAt: "2026-11-20", progress: [25, 2] },
+      {
+        title: "Spirited Away",
+        addedBy: "Jyxy",
+        status: "completed",
+        startedAt: "2026-03-14",
+        finishedAt: "2026-03-14",
+      },
+      {
+        title: "Your Name.",
+        addedBy: "Rachel24242",
+        status: "completed",
+        startedAt: "2026-05-22",
+        finishedAt: "2026-05-22",
+      },
+      {
+        title: "Frieren: Beyond Journey's End",
+        addedBy: "LiminalAutumn",
+        status: "watching",
+        startedAt: "2026-11-02",
+        progress: [28, 4],
+      },
+      {
+        title: "Spy x Family",
+        addedBy: "hego64",
+        status: "watching",
+        startedAt: "2026-11-20",
+        progress: [25, 2],
+      },
     ],
   },
 
@@ -312,7 +422,13 @@ const listSeeds: ListSeed[] = [
     visibility: "private",
     members: [],
     items: [
-      { title: "Cowboy Bebop", addedBy: "Jyxy", status: "completed", startedAt: "2026-01-05", finishedAt: "2026-01-28" },
+      {
+        title: "Cowboy Bebop",
+        addedBy: "Jyxy",
+        status: "completed",
+        startedAt: "2026-01-05",
+        finishedAt: "2026-01-28",
+      },
       { title: "Inception", addedBy: "Jyxy", status: "plan_to_watch" },
     ],
   },
@@ -322,8 +438,20 @@ const listSeeds: ListSeed[] = [
     visibility: "private",
     members: [],
     items: [
-      { title: "Your Name.", addedBy: "Rachel24242", status: "completed", startedAt: "2026-02-14", finishedAt: "2026-02-14" },
-      { title: "Stranger Things", addedBy: "Rachel24242", status: "completed", startedAt: "2026-06-01", finishedAt: "2026-07-20" },
+      {
+        title: "Your Name.",
+        addedBy: "Rachel24242",
+        status: "completed",
+        startedAt: "2026-02-14",
+        finishedAt: "2026-02-14",
+      },
+      {
+        title: "Stranger Things",
+        addedBy: "Rachel24242",
+        status: "completed",
+        startedAt: "2026-06-01",
+        finishedAt: "2026-07-20",
+      },
     ],
   },
   {
@@ -332,8 +460,20 @@ const listSeeds: ListSeed[] = [
     visibility: "private",
     members: [],
     items: [
-      { title: "Severance", addedBy: "LiminalAutumn", status: "completed", startedAt: "2026-04-01", finishedAt: "2026-04-30" },
-      { title: "Stranger Things", addedBy: "LiminalAutumn", status: "dropped", startedAt: "2026-05-10", progress: [8, 3] },
+      {
+        title: "Severance",
+        addedBy: "LiminalAutumn",
+        status: "completed",
+        startedAt: "2026-04-01",
+        finishedAt: "2026-04-30",
+      },
+      {
+        title: "Stranger Things",
+        addedBy: "LiminalAutumn",
+        status: "dropped",
+        startedAt: "2026-05-10",
+        progress: [8, 3],
+      },
     ],
   },
   {
@@ -342,8 +482,20 @@ const listSeeds: ListSeed[] = [
     visibility: "private",
     members: [],
     items: [
-      { title: "Attack on Titan", addedBy: "hego64", status: "completed", startedAt: "2025-09-01", finishedAt: "2025-11-20" },
-      { title: "Fullmetal Alchemist: Brotherhood", addedBy: "hego64", status: "completed", startedAt: "2026-02-01", finishedAt: "2026-03-05" },
+      {
+        title: "Attack on Titan",
+        addedBy: "hego64",
+        status: "completed",
+        startedAt: "2025-09-01",
+        finishedAt: "2025-11-20",
+      },
+      {
+        title: "Fullmetal Alchemist: Brotherhood",
+        addedBy: "hego64",
+        status: "completed",
+        startedAt: "2026-02-01",
+        finishedAt: "2026-03-05",
+      },
     ],
   },
 ];
@@ -381,7 +533,9 @@ async function main() {
         users,
       ].map((t) => `"${getTableName(t)}"`);
       await tx.execute(
-        sql.raw(`TRUNCATE TABLE ${tableNames.join(", ")} RESTART IDENTITY CASCADE`),
+        sql.raw(
+          `TRUNCATE TABLE ${tableNames.join(", ")} RESTART IDENTITY CASCADE`,
+        ),
       );
 
       // ----- Media -----
@@ -402,7 +556,8 @@ async function main() {
 
       const mediaIds = new Map(mediaRows.map((r) => [r.title, r.id]));
       const titleByMediaId = new Map(mediaRows.map((r) => [r.id, r.title]));
-      const mid = (title: string) => must(mediaIds.get(title), `media ${title}`);
+      const mid = (title: string) =>
+        must(mediaIds.get(title), `media ${title}`);
 
       // ----- Seasons -----
       const seasonValues = catalog.flatMap((c) =>
@@ -423,7 +578,10 @@ async function main() {
 
       const seasonIds = new Map<string, number>(); // `${title}:${n}`
       for (const s of seasonRows) {
-        const title = must(titleByMediaId.get(s.mediaId), `media id ${s.mediaId}`);
+        const title = must(
+          titleByMediaId.get(s.mediaId),
+          `media id ${s.mediaId}`,
+        );
         seasonIds.set(`${title}:${s.seasonNumber}`, s.id);
       }
       const episodesByTitle = new Map(

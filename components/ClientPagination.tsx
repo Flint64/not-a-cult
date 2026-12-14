@@ -39,7 +39,7 @@ export default function ClientPagination({
     window.scrollTo({ top: 0 });
   }
 
-  if (totalPages <= 1) return null;
+  // if (totalPages <= 1) return null;
 
   const { first, last } = getWindow(current, totalPages);
   const visiblePages = Array.from(

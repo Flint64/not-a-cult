@@ -9,7 +9,6 @@ import {
   StackedProgressBarSegment,
 } from "./ui/stacked-progress-bar";
 import { HoverCard, HoverCardContent, HoverCardTrigger } from "./ui/hover-card";
-import { getRandomDate } from "@/lib/functions/general";
 import RatingStars from "./RatingStars";
 import {
   Tooltip,
@@ -29,25 +28,28 @@ import {
   DropdownMenuLabel,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { MediaListItem } from "@/app/(protected)/actions";
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-export default function MediaCard({ media }: { media: any }) {
-  // Example: Random date between Jan 1, 2020 and today
-  const start = new Date(2020, 0, 1); // Month is 0-indexed (0 = Jan)
-  const end = new Date(2026, 0, 11);
-
-  const total = Array.isArray(media.episodes)
-    ? media.episodes.reduce((acc: number, num: number) => acc + num, 0)
-    : 0;
-  const progress = Array.isArray(media.progress)
-    ? media.progress.reduce((acc: number, num: number) => acc + num, 0)
-    : 0;
-
+export default function MediaCard({ item }: { item: MediaListItem }) {
   const [overflow, setOverflow] = useState<boolean>(false);
   const titleRef = useRef<HTMLDivElement>(null);
 
   const [openDialog, setOpenDialog] = useState<boolean>(false);
   const [selectedSeason, setSelectedSeason] = useState<number>(0);
+
+  const totalEpisodes = item.media.seasons.reduce(
+    (acc, val) => acc + val.episodeCount,
+    0,
+  );
+
+  const tempProgress = item.media.seasons.map((s) => {
+    return s.listSeasons.reduce((acc, val) => acc + val.progress, 0);
+  });
+
+  const totalProgress = tempProgress.reduce(
+    (partialSum, a) => partialSum + a,
+    0,
+  );
 
   useLayoutEffect(() => {
     const el = titleRef.current;
@@ -57,12 +59,12 @@ export default function MediaCard({ media }: { media: any }) {
     const ro = new ResizeObserver(update);
     ro.observe(el);
     return () => ro.disconnect();
-  }, [media.name]);
+  }, [item.media.title]);
 
   return (
     <div>
       <MediaDialog
-        media={media}
+        item={item}
         open={openDialog}
         onOpenChange={setOpenDialog}
         season={selectedSeason}
@@ -72,7 +74,7 @@ export default function MediaCard({ media }: { media: any }) {
         className={cn(
           "w-md h-80 border-3 border-white rounded-tl-xl rounded-br-xl rounded-tr-none rounded-bl-none bg-primary text-white pb-0",
           {
-            "pb-4": !media.episodes,
+            "pb-4": !item.media.seasons.length,
           },
         )}
       >
@@ -82,7 +84,7 @@ export default function MediaCard({ media }: { media: any }) {
             setOpenDialog(true);
           }}
           className="w-120 h-31.25 rounded-none! mask-b-from-75% mask-b-to-98% shrink-0 cursor-pointer"
-          src={media.img ?? "/images/no_img.jpg"}
+          src={item.media.image ?? "/images/no_img.jpg"}
           alt={""}
           width={480}
           height={125}
@@ -101,13 +103,13 @@ export default function MediaCard({ media }: { media: any }) {
                   ref={titleRef}
                   className="min-w-0 truncate text-[22px] cursor-pointer"
                 >
-                  {media.name}
+                  {item.media.title}
                 </CardTitle>
               }
             />
             {overflow && (
               <TooltipContent>
-                <p className="text-white">{media.name}</p>
+                <p className="text-white">{item.media.title}</p>
               </TooltipContent>
             )}
           </Tooltip>
@@ -117,7 +119,7 @@ export default function MediaCard({ media }: { media: any }) {
               nativeButton={false}
               render={
                 <div className="flex justify-end cursor-pointer">
-                  <StatusBadge status={media.status} />
+                  <StatusBadge status={item.status} />
                 </div>
               }
             />
@@ -140,24 +142,22 @@ export default function MediaCard({ media }: { media: any }) {
 
           {/* Row 3: description (takes the leftover space) */}
           <p className="col-span-2 line-clamp-2 self-start text-muted-foreground">
-            {media.description ?? "No Description Found"}
+            {item.media.description ?? "No Description Found"}
           </p>
 
           {/* Row 4: progress + types */}
           <p
             className={cn("", {
-              invisible: !media.episodes,
+              invisible: !item.media.seasons.length,
             })}
           >
             <span className="flex gap-2 flex-row items-center">
-              {/* <CircleMinus className="inline size-4 cursor-pointer hover:text-[hsl(0,100%,75%)]" /> */}
-              {progress} / {total}
-              {/* <CirclePlus className="inline size-4 cursor-pointer hover:text-[hsl(120,100%,75%)]" /> */}
+              {totalProgress} / {totalEpisodes}
             </span>
           </p>
           <div className="flex w-full gap-2 justify-end">
-            {media.type.map((type: string, i: number) => (
-              <Badge key={i} className="bg-[#FAF9F6] text-black">
+            {item.media.types.map((type) => (
+              <Badge variant={type} key={type}>
                 {type}
               </Badge>
             ))}
@@ -165,10 +165,10 @@ export default function MediaCard({ media }: { media: any }) {
         </CardContent>
 
         {/* Progress bar: the same block as before, moved out of the grid, last child of <Card> */}
-        {media.episodes && (
+        {item.media.seasons && (
           <StackedProgressBarProvider max={100}>
             <StackedProgressBar className="mt-auto shrink-0 cursor-pointer border-b border-black">
-              {media.episodes?.map((eps: number, index: number) => (
+              {item.media.seasons?.map((season, index: number) => (
                 <HoverCard key={index}>
                   <HoverCardTrigger
                     onClick={(e) => {
@@ -184,7 +184,8 @@ export default function MediaCard({ media }: { media: any }) {
                   >
                     <StackedProgressBarSegment
                       value={
-                        eps ? ((media.progress?.[index] ?? 0) / eps) * 100 : 0
+                        (season.listSeasons[0].progress / season.episodeCount) *
+                        100
                       }
                     />
                   </HoverCardTrigger>
@@ -200,17 +201,18 @@ export default function MediaCard({ media }: { media: any }) {
                         setOpenDialog(true);
                       }}
                     >
-                      {media.name} Season {index + 1}
+                      {item.media.title} Season {index + 1}
                     </div>
                     <div>
                       <CircleMinus className="inline size-4 cursor-pointer hover:text-[hsl(0,100%,35%)] mr-1" />
-                      {media.progress[index] ?? 0} / {media.episodes[index]}
+                      {season.listSeasons[0].progress ?? 0} /{" "}
+                      {season.episodeCount}
                       <CirclePlus className="inline size-4 cursor-pointer hover:text-[hsl(120,100%,35%)] ml-1" />
                       <span className="flex gap-2 flex-row items-center"></span>
                     </div>
                     <RatingStars />
                     <div className="text-xs text-muted-foreground">
-                      Finished on {getRandomDate(start, end).toDateString()}
+                      Finished on {item.finishedAt}
                     </div>
                   </HoverCardContent>
                 </HoverCard>

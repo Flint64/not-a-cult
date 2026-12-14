@@ -3,9 +3,9 @@ import { media } from "@/db/schema";
 import { MEDIA_TYPES } from "@/validation/search";
 import { and, ilike, arrayOverlaps } from "drizzle-orm";
 
-const escapeLike = (s: string) => s.replace(/[\\%_]/g, "\\$&");
+export const escapeLike = (s: string) => s.replace(/[\\%_]/g, "\\$&");
 
-type MediaListParams = {
+export type MediaListParams = {
   page?: number;
   pageSize?: number;
   searchTerm?: string | null;
@@ -13,7 +13,7 @@ type MediaListParams = {
 };
 export type MediaType = (typeof MEDIA_TYPES)[number];
 
-export async function getMediaList({
+export async function getCatalogList({
   page = 1,
   pageSize = 10,
   searchTerm,

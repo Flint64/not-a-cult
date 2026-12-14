@@ -26,17 +26,18 @@ import {
   DropdownMenuLabel,
   DropdownMenuTrigger,
 } from "./ui/dropdown-menu";
+import { MediaListItem } from "@/app/(protected)/actions";
 
 interface MediaDialogProps {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  media: any;
+  item: MediaListItem;
   open: boolean;
   onOpenChange: (open: boolean) => void;
   season: number;
 }
 
 export function MediaDialog({
-  media,
+  item,
   open,
   onOpenChange,
   season,
@@ -57,34 +58,27 @@ export function MediaDialog({
     const ro = new ResizeObserver(update);
     ro.observe(descEl);
     return () => ro.disconnect();
-  }, [descEl, media.description, expandedDescription]);
+  }, [descEl, item.media.description, expandedDescription]);
 
-  const episodes: number[] = Array.isArray(media.episodes)
-    ? media.episodes
-    : [];
+  // const episodes: number[] = Array.isArray(media.episodes)
+  //   ? media.episodes
+  //   : [];
 
-  const total = Array.isArray(media.episodes)
-    ? media.episodes.reduce((acc: number, num: number) => acc + num, 0)
-    : 0;
-  const progress = Array.isArray(media.progress)
-    ? media.progress.reduce((acc: number, num: number) => acc + num, 0)
-    : 0;
-
-  const genre: string[] = Array.isArray(media.genre) ? media.genre : [];
+  // const genre: string[] = Array.isArray(media.genre) ? media.genre : [];
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-sm h-fit bg-primary text-white sm:max-w-150 text-lg max-h-[80vh] overflow-y-scroll pb-0 px-0">
         <DialogHeader className="h-fit">
           <DialogTitle className="text-2xl pb-1 px-4 flex justify-between pr-10 items-center">
-            <span>{media.name}</span>{" "}
+            <span>{item.media.title}</span>{" "}
             <span>
               <CirclePlus className="size-5 cursor-pointer hover:text-green-400" />
             </span>
           </DialogTitle>
           <Image
             className="w-full h-30 rounded-none! shrink-0"
-            src={media.img ?? "/images/no_img.jpg"}
+            src={item.media.image ?? "/images/no_img.jpg"}
             alt={""}
             width={480}
             height={125}
@@ -110,7 +104,7 @@ export function MediaDialog({
           )}
         >
           <pre className="-mx-4 px-4 text-wrap font-[inherit] text-sm">
-            {media.description ?? "No Description Found"}
+            {item.media.description ?? "No Description Found"}
           </pre>
         </DialogDescription>
         {overflow && !expandedDescription && (
@@ -149,13 +143,13 @@ export function MediaDialog({
             <RatingStars />
           </div>
           <div>
-            {media.episodes?.length && (
+            {item.media.seasons?.length && (
               <div>
-                <p>{media.episodes?.length + " Seasons"} </p>
+                <p>{item.media.seasons?.length + " Seasons"} </p>
               </div>
             )}
           </div>
-          {episodes.length > 0 && (
+          {item.media.seasons.length > 0 && (
             <div>
               <p className="mb-2">Season Avg.</p>
               <RatingStars />
@@ -171,7 +165,7 @@ export function MediaDialog({
                 nativeButton={false}
                 render={
                   <div className="cursor-pointer">
-                    <StatusBadge status={media.status} />
+                    <StatusBadge status={item.status} />
                   </div>
                 }
               />
@@ -191,7 +185,7 @@ export function MediaDialog({
           <div>
             <p>Category:</p>
             <div className="flex gap-2">
-              {media.type.map((type: string, i: number) => (
+              {item.media.types.map((type: string, i: number) => (
                 <Badge key={i} className="bg-[#FAF9F6] text-black">
                   {type}
                 </Badge>
@@ -200,17 +194,18 @@ export function MediaDialog({
           </div>
         </div>
 
-        <div className="flex justify-center">
+        {/* <div className="flex justify-center">
           <div className="flex gap-2">
+            <Badge>Genre?</Badge>
             {genre.map((genre: string, i: number) => (
               <Badge key={i} className="bg-[#FAF9F6] text-black">
                 {genre}
               </Badge>
             ))}
           </div>
-        </div>
+        </div> */}
 
-        {episodes.length > 0 && (
+        {item.media.seasons.length > 0 && (
           <div className="relative flex items-center py-2 -mt-3 mx-6">
             <Separator className="flex-1" />
             <span className="mx-3 text-xl text-muted-foreground">Seasons</span>
@@ -225,9 +220,9 @@ export function MediaDialog({
             // value={`${season}`}
             className="dark w-full"
           >
-            {episodes.length > 0 && (
+            {item.media.seasons.length > 0 && (
               <TabsList className="my-4 h-auto! flex w-full flex-wrap justify-center gap-1 bg-transparent p-0">
-                {episodes.map((_, index) => (
+                {item.media.seasons.map((_, index) => (
                   <TabsTrigger
                     className="w-14 flex-none h-8"
                     key={index}
@@ -239,7 +234,7 @@ export function MediaDialog({
               </TabsList>
             )}
 
-            {episodes.map((eps, index) => (
+            {item.media.seasons?.map((season, index: number) => (
               <TabsContent
                 key={index}
                 value={`S${index + 1}`}
@@ -250,7 +245,8 @@ export function MediaDialog({
                     <p className="mb-1">Season {index + 1}:</p>
                     <span className="flex gap-2 flex-row items-center">
                       <CircleMinus className="inline size-4 cursor-pointer hover:text-[hsl(0,100%,75%)]" />
-                      {media.progress?.[index] ?? 0} / {eps}
+                      {season.listSeasons[0].progress ?? 0} /{" "}
+                      {season.episodeCount}
                       <CirclePlus className="inline size-4 cursor-pointer hover:text-[hsl(120,100%,75%)]" />
                     </span>
                   </div>
@@ -259,7 +255,10 @@ export function MediaDialog({
                     <RatingStars />
                   </div>
                 </div>
-                <Progress max={eps} value={media.progress?.[index] ?? 0} />
+                <Progress
+                  max={season.episodeCount}
+                  value={season.listSeasons[0].progress ?? 0}
+                />
               </TabsContent>
             ))}
           </Tabs>
